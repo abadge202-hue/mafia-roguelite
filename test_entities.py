@@ -1,7 +1,9 @@
 import random
 
+import pytest
+
 from config import BLOCK_FRACTION, ENEMY_TYPES, FLOOR_SCALING, ItemCategory
-from entities import Character, random_enemy
+from entities import BOSS_TYPES, Character, create_boss, random_enemy
 from items import Item
 
 
@@ -145,3 +147,15 @@ def test_use_potion_when_no_sufficient_potion():
     assert item_name == "Whiskey"
     assert status == "used"
     assert hero.inventory == []
+
+
+@pytest.mark.parametrize("floor_number", [0, len(BOSS_TYPES) + 1, -1])
+def test_create_boss_invalid_floor_number(floor_number):
+    with pytest.raises(ValueError):
+        create_boss(floor_number)
+
+
+@pytest.mark.parametrize("floor_number,expected_name", [(1, "Capo"), (3, "Underboss")])
+def test_create_boss_valid_floor_number(floor_number, expected_name):
+    boss = create_boss(floor_number)
+    assert boss.name == expected_name
