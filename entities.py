@@ -80,7 +80,11 @@ class Character:
 
 
 def create_boss(floor_number):
-    """Return a specific boss for the given floor"""
+    """Return the boss for floor_number (1 to len(BOSS_TYPES)); raise ValueError if out of range."""
+    if not (1 <= floor_number <= len(BOSS_TYPES)):
+        raise ValueError(
+            f"floor_number must be between 1 and {len(BOSS_TYPES)}, got {floor_number}"
+        )
     boss_type = BOSS_TYPES[floor_number - 1]
     return Character(boss_type.name, boss_type.health, boss_type.damage)
 
